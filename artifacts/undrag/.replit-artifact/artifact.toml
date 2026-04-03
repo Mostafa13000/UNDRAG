@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/undrag/"
+title = "Undrag - Domain For Sale"
+version = "1.0.0"
+id = "artifacts/undrag"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/undrag/" ]
+localPort = 24207
+
+[services.development]
+run = "pnpm --filter @workspace/undrag run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/undrag", "run", "build" ]
+publicDir = "artifacts/undrag/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24207"
+BASE_PATH = "/undrag/"
